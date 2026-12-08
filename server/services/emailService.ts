@@ -40,9 +40,12 @@ export async function sendTransactionalEmail(params: {
       });
       status = resp.ok ? 'sent_resend' : 'fallback_outbox';
     } else if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+      const smtpPort = Number(process.env.SMTP_PORT || 587);
+      const smtpSecure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : smtpPort === 465;
       const transporter = nodemailer.createTransport({
         host: process.env.SMTP_HOST,
-        port: Number(process.env.SMTP_PORT || 587),
+        port: smtpPort,
+        secure: smtpSecure,
         auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
       });
       await transporter.sendMail({
@@ -54,7 +57,8 @@ export async function sendTransactionalEmail(params: {
       });
       status = 'sent_smtp';
     }
-  } catch {
+  } catch (err) {
+    console.error('Error enviando correo transaccional:', err instanceof Error ? err.message : err);
     status = 'fallback_outbox';
   }
 

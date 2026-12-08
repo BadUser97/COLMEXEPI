@@ -37,7 +37,7 @@ export const CONFIG = {
       '',
   supabaseServiceRoleKey: isTestEnv ? '' : process.env.SUPABASE_SERVICE_ROLE_KEY || '',
   resendApiKey: process.env.RESEND_API_KEY || '',
-  emailFrom: process.env.EMAIL_FROM || 'COLMEXEPI A.C. <congreso@colmexepi.org.mx>',
+  emailFrom: process.env.EMAIL_FROM || 'COLMEXEPI A.C. <mesadirectiva@colmexepi.org>',
   contactRecipientEmail: process.env.CONTACT_RECIPIENT_EMAIL || 'mesadirectiva@colmexepi.org'
 };
 

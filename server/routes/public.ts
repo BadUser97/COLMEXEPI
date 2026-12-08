@@ -1,8 +1,9 @@
 import crypto from 'node:crypto';
 import { Router } from 'express';
 import { getStore } from '../db/store.js';
-import { DATOS_BANCARIOS_SPEI, TARIFAS_MXN } from '../config.js';
+import { CONFIG, DATOS_BANCARIOS_SPEI, TARIFAS_MXN } from '../config.js';
 import { generateProgramPdfBuffer, type ProgramSessionRow } from '../services/pdfService.js';
+import { sendTransactionalEmail } from '../services/emailService.js';
 
 export const publicRouter = Router();
 
@@ -60,5 +61,14 @@ publicRouter.post('/contact', async (req, res) => {
     asunto: asunto.trim(),
     mensaje: mensaje.trim()
   });
+
+  await sendTransactionalEmail({
+    to: CONFIG.contactRecipientEmail,
+    replyTo: email.trim(),
+    eventType: 'contacto_informes',
+    subject: `[Informes Landing] ${asunto.trim()} — ${nombre.trim()}`,
+    bodyText: `Nuevo mensaje de informes desde la landing page de COLMEXEPI 2027:\n\nFolio mensaje: ${id}\nNombre: ${nombre.trim()}\nCorreo de contacto: ${email.trim()}\nAsunto: ${asunto.trim()}\n\nMensaje:\n${mensaje.trim()}`
+  });
+
   res.status(201).json({ ok: true, id, message: 'Mensaje recibido por el equipo de COLMEXEPI A.C.' });
 });

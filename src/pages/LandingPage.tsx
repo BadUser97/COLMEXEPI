@@ -948,7 +948,10 @@ export function LandingPage() {
                   style={{ width: '100%', aspectRatio: '16 / 8', objectFit: 'cover' }}
                 />
                 <div style={{ padding: '1.5rem' }}>
-                  <h3 id="contacto-heading">Contacto Directo</h3>
+                  <h3 id="contacto-heading" style={{ marginBlockEnd: '0.35rem' }}>Contacto Directo</h3>
+                  <p style={{ margin: '0 0 1rem', fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+                    Tus solicitudes de informes se envían directamente a <strong>mesadirectiva@colmexepi.org</strong>.
+                  </p>
                   <div className="field">
                     <label htmlFor="c-nombre">Nombre completo</label>
                     <input

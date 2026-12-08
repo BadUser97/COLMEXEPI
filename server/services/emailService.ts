@@ -9,13 +9,15 @@ export type EmailEventType =
   | 'resumen_recibido'
   | 'dictamen_emitido'
   | 'pago_factura_validado'
-  | 'credencial_socio_emitida';
+  | 'credencial_socio_emitida'
+  | 'contacto_informes';
 
 export async function sendTransactionalEmail(params: {
   to: string;
   eventType: EmailEventType;
   subject: string;
   bodyText: string;
+  replyTo?: string;
 }): Promise<void> {
   const store = getStore();
   let status = 'logged_outbox';
@@ -31,6 +33,7 @@ export async function sendTransactionalEmail(params: {
         body: JSON.stringify({
           from: CONFIG.emailFrom,
           to: [params.to],
+          ...(params.replyTo ? { reply_to: params.replyTo } : {}),
           subject: params.subject,
           text: params.bodyText
         })
@@ -45,6 +48,7 @@ export async function sendTransactionalEmail(params: {
       await transporter.sendMail({
         from: CONFIG.emailFrom,
         to: params.to,
+        ...(params.replyTo ? { replyTo: params.replyTo } : {}),
         subject: params.subject,
         text: params.bodyText
       });

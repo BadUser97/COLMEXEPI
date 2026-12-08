@@ -316,6 +316,22 @@ describe('COLMEXEPI A.C. — SRS API & Security Tests', () => {
     assert.ok(events.includes('dictamen_emitido'));
     assert.ok(events.includes('pago_factura_validado'));
     assert.ok(events.includes('validacion_tarifa'));
+
+    const contactRes = await reqJson('/api/public/contact', {
+      method: 'POST',
+      body: JSON.stringify({
+        nombre: 'Visitante Informes',
+        email: 'visitante@ejemplo.org',
+        asunto: 'Duda sobre becas',
+        mensaje: 'Solicito informes sobre inscripción.'
+      })
+    });
+    assert.equal(contactRes.status, 201);
+
+    const outboxAfter = await reqJson('/api/admin/emails', {}, superAdminToken);
+    const contactMail = (outboxAfter.body as any).emails.find((e: any) => e.event_type === 'contacto_informes');
+    assert.ok(contactMail);
+    assert.equal(contactMail.recipient_email, 'mesadirectiva@colmexepi.org');
   });
 
   it('7. Aspirante a socio: approved solicitud + validated inscription payment upgrades to socio_activo, waives abstracts, and enables annual credential PDF', async () => {

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" fill="#14213D"/>
+  <!-- Ventanal luminoso de aula en Utopía -->
+  <rect x="48" y="48" width="864" height="270" rx="8" fill="#1F3322" stroke="#B89D67" stroke-opacity="0.45"/>
+  <line x1="336" y1="48" x2="336" y2="318" stroke="#B89D67" stroke-opacity="0.35" stroke-width="3"/>
+  <line x1="624" y1="48" x2="624" y2="318" stroke="#B89D67" stroke-opacity="0.35" stroke-width="3"/>
+  <!-- Pizarrón / Pantalla con mapa georreferenciado -->
+  <rect x="140" y="88" width="420" height="190" rx="6" fill="#0F172A" stroke="#B89D67" stroke-width="2"/>
+  <path d="M180 230C230 220 260 150 310 155C360 160 390 115 445 130C485 140 505 185 525 190" stroke="#B89D67" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="310" cy="155" r="7" fill="#6B1D14" stroke="#FFF" stroke-width="2"/>
+  <circle cx="445" cy="130" r="7" fill="#6B1D14" stroke="#FFF" stroke-width="2"/>
+  <!-- Mesa colaborativa de investigadores y estudiantes -->
+  <rect x="110" y="385" width="740" height="32" rx="6" fill="#B89D67"/>
+  <rect x="160" y="417" width="24" height="130" fill="#7D6538"/>
+  <rect x="776" y="417" width="24" height="130" fill="#7D6538"/>
+  <!-- Laptops y participantes -->
+  <g transform="translate(180, 295)">
+    <circle cx="95" cy="30" r="22" fill="#D4A373"/>
+    <path d="M60 65C60 56 130 56 130 65L134 90H56L60 65Z" fill="#253A26"/>
+    <rect x="50" y="72" width="88" height="18" rx="3" fill="#E5E7EB"/>
+
+    <circle cx="300" cy="24" r="23" fill="#C68B59"/>
+    <path d="M262 60C262 52 338 52 338 60L342 90H258L262 60Z" fill="#6B1D14"/>
+    <rect x="255" y="72" width="90" height="18" rx="3" fill="#E5E7EB"/>
+
+    <circle cx="505" cy="30" r="22" fill="#D4A373"/>
+    <path d="M470 65C470 56 540 56 540 65L544 90H466L470 65Z" fill="#1F3322"/>
+    <rect x="462" y="72" width="88" height="18" rx="3" fill="#E5E7EB"/>
+  </g>
+</svg>

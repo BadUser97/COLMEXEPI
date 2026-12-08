@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#1F3322" stroke="#B89D67" stroke-width="3"/>
+  <circle cx="60" cy="60" r="49" stroke="#B89D67" stroke-width="1" stroke-dasharray="4 3" opacity="0.75"/>
+  <!-- Ángel de la Independencia estilizado (CDMX) -->
+  <path d="M56 20L60 14L64 20L62 24H58L56 20Z" fill="#B89D67"/>
+  <path d="M47 26C52 24 57 25 58 29H62C63 25 68 24 73 26C69 31 65 32 62 32H58C55 32 51 31 47 26Z" fill="#B89D67"/>
+  <rect x="57.5" y="32" width="5" height="36" fill="#B89D67"/>
+  <path d="M50 68H70L74 76H46L50 68Z" fill="#B89D67"/>
+  <path d="M42 76H78L82 82H38L42 76Z" fill="#9A7F4B"/>
+  <!-- Curva epidémica y escudo de salud comunitaria -->
+  <path d="M24 88C34 88 38 78 46 78C54 78 56 64 60 64C64 64 66 78 74 78C82 78 86 88 96 88" stroke="#F4F6F9" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="60" cy="96" r="3" fill="#B89D67"/>
+  <circle cx="46" cy="96" r="2" fill="#B89D67" opacity="0.7"/>
+  <circle cx="74" cy="96" r="2" fill="#B89D67" opacity="0.7"/>
+</svg>

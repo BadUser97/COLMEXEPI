@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" fill="none">
+  <rect width="1200" height="540" fill="#14213D"/>
+  <!-- Mural histórico mexicano de salud comunitaria y medicina preventiva -->
+  <rect x="30" y="30" width="1140" height="310" rx="8" fill="#253A26" stroke="#B89D67" stroke-width="3"/>
+  <path d="M30 280C220 190 360 320 580 210C780 110 960 270 1170 180V340H30V280Z" fill="#6B1D14" fill-opacity="0.72"/>
+  <circle cx="310" cy="145" r="65" fill="#B89D67" fill-opacity="0.6"/>
+  <circle cx="880" cy="140" r="80" fill="#B89D67" fill-opacity="0.35"/>
+  <path d="M520 110L600 65L680 110L640 185H560L520 110Z" fill="#E6C98F" fill-opacity="0.5"/>
+  <!-- Foto grupal de miembros de COLMEXEPI frente al mural -->
+  <g transform="translate(170, 260)">
+    <g><circle cx="60" cy="40" r="24" fill="#D4A373"/><path d="M24 75C24 65 96 65 96 75L102 220H18L24 75Z" fill="#1F3322" stroke="#B89D67"/></g>
+    <g transform="translate(120, -10)"><circle cx="60" cy="40" r="24" fill="#C68B59"/><path d="M24 75C24 65 96 65 96 75L102 230H18L24 75Z" fill="#6B1D14" stroke="#B89D67"/></g>
+    <g transform="translate(240, 4)"><circle cx="60" cy="40" r="24" fill="#E0AC69"/><path d="M24 75C24 65 96 65 96 75L102 216H18L24 75Z" fill="#14213D" stroke="#B89D67"/></g>
+    <g transform="translate(360, -12)"><circle cx="60" cy="40" r="25" fill="#D4A373"/><path d="M22 75C22 65 98 65 98 75L104 232H16L22 75Z" fill="#253A26" stroke="#B89D67"/></g>
+    <g transform="translate(480, 0)"><circle cx="60" cy="40" r="24" fill="#C68B59"/><path d="M24 75C24 65 96 65 96 75L102 220H18L24 75Z" fill="#F4F6F9" stroke="#B89D67"/></g>
+    <g transform="translate(600, -6)"><circle cx="60" cy="40" r="24" fill="#D4A373"/><path d="M24 75C24 65 96 65 96 75L102 226H18L24 75Z" fill="#6B1D14" stroke="#B89D67"/></g>
+    <g transform="translate(720, 6)"><circle cx="60" cy="40" r="24" fill="#C68B59"/><path d="M24 75C24 65 96 65 96 75L102 214H18L24 75Z" fill="#1F3322" stroke="#B89D67"/></g>
+  </g>
+</svg>

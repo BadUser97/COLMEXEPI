@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" fill="#1F3322"/>
+  <rect x="40" y="40" width="880" height="520" rx="14" fill="#253A26" stroke="#B89D67" stroke-width="2"/>
+  <!-- Tablero de Vigilancia Clínica SINAVE / Análisis de series de tiempo -->
+  <rect x="90" y="95" width="480" height="310" rx="10" fill="#14213D" stroke="#B89D67" stroke-width="1.5"/>
+  <path d="M130 335H530" stroke="#B89D67" stroke-opacity="0.4"/>
+  <path d="M130 275H530" stroke="#B89D67" stroke-opacity="0.2"/>
+  <path d="M130 215H530" stroke="#B89D67" stroke-opacity="0.2"/>
+  <rect x="150" y="250" width="38" height="85" rx="4" fill="#B89D67"/>
+  <rect x="210" y="210" width="38" height="125" rx="4" fill="#B89D67"/>
+  <rect x="270" y="165" width="38" height="170" rx="4" fill="#6B1D14"/>
+  <rect x="330" y="195" width="38" height="140" rx="4" fill="#B89D67"/>
+  <rect x="390" y="245" width="38" height="90" rx="4" fill="#4E7A56"/>
+  <rect x="450" y="270" width="38" height="65" rx="4" fill="#4E7A56"/>
+  <path d="M169 240L229 195L289 150L349 182L409 235L469 260" stroke="#F4F6F9" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Equipo clínico y epidemiológico revisando notificaciones -->
+  <g transform="translate(620, 145)">
+    <circle cx="95" cy="55" r="32" fill="#D4A373"/>
+    <path d="M40 105C40 90 150 90 150 105L162 290H28L40 105Z" fill="#F4F6F9"/>
+    <path d="M72 95L95 140L118 95" stroke="#14213D" stroke-width="5"/>
+    <rect x="115" y="155" width="42" height="54" rx="4" fill="#6B1D14"/>
+  </g>
+  <text x="90" y="485" fill="#F4F6F9" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Vigilancia Clínica y Notificación Oportuna</text>
+  <text x="90" y="518" fill="#B89D67" font-family="system-ui, sans-serif" font-size="16">Integración de unidades centinela, laboratorio de referencia y respuesta territorial</text>
+</svg>

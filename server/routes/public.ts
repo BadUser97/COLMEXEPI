@@ -48,7 +48,7 @@ publicRouter.get('/pricing', (_req, res) => {
 });
 
 publicRouter.post('/contact', async (req, res) => {
-  const { nombre, email, asunto, mensaje } = req.body ?? {};
+  const { nombre, email, asunto, mensaje, skipEmail } = req.body ?? {};
   if (!nombre?.trim() || !email?.trim() || !asunto?.trim() || !mensaje?.trim()) {
     res.status(400).json({ error: 'Todos los campos del formulario de contacto son obligatorios.' });
     return;
@@ -62,13 +62,15 @@ publicRouter.post('/contact', async (req, res) => {
     mensaje: mensaje.trim()
   });
 
-  await sendTransactionalEmail({
-    to: CONFIG.contactRecipientEmail,
-    replyTo: email.trim(),
-    eventType: 'contacto_informes',
-    subject: `[Informes Landing] ${asunto.trim()} — ${nombre.trim()}`,
-    bodyText: `Nuevo mensaje de informes desde la landing page de COLMEXEPI 2027:\n\nFolio mensaje: ${id}\nNombre: ${nombre.trim()}\nCorreo de contacto: ${email.trim()}\nAsunto: ${asunto.trim()}\n\nMensaje:\n${mensaje.trim()}`
-  });
+  if (!skipEmail) {
+    await sendTransactionalEmail({
+      to: CONFIG.contactRecipientEmail,
+      replyTo: email.trim(),
+      eventType: 'contacto_informes',
+      subject: `[Informes Landing] ${asunto.trim()} — ${nombre.trim()}`,
+      bodyText: `Nuevo mensaje de informes desde la landing page de COLMEXEPI 2027:\n\nFolio mensaje: ${id}\nNombre: ${nombre.trim()}\nCorreo de contacto: ${email.trim()}\nAsunto: ${asunto.trim()}\n\nMensaje:\n${mensaje.trim()}`
+    });
+  }
 
   res.status(201).json({ ok: true, id, message: 'Mensaje recibido por el equipo de COLMEXEPI A.C.' });
 });

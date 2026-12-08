@@ -273,11 +273,36 @@ export function LandingPage() {
     setSubmittingContact(true);
     setContactStatus(null);
     try {
-      const res = await apiFetch<{ message: string }>('/api/public/contact', {
-        method: 'POST',
-        body: JSON.stringify(contactForm)
-      });
-      setContactStatus({ ok: true, msg: res.message });
+      const [fsResp] = await Promise.all([
+        fetch('https://formsubmit.co/ajax/mesadirectiva@colmexepi.org', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            name: contactForm.nombre,
+            email: contactForm.email,
+            _replyto: contactForm.email,
+            _subject: `[Informes Landing COLMEXEPI 2027] ${contactForm.asunto}`,
+            asunto: contactForm.asunto,
+            message: contactForm.mensaje,
+            _template: 'table'
+          })
+        }),
+        apiFetch('/api/public/contact', {
+          method: 'POST',
+          body: JSON.stringify({ ...contactForm, skipEmail: true })
+        }).catch(() => null)
+      ]);
+
+      const fsData = await fsResp.json().catch(() => null);
+      const isOk = fsResp.ok && fsData?.success !== false && fsData?.success !== 'false';
+      if (!isOk) {
+        throw new Error(fsData?.message || 'No fue posible enviar tu mensaje por FormSubmit.');
+      }
+
+      setContactStatus({ ok: true, msg: 'Mensaje enviado a mesadirectiva@colmexepi.org correctamente.' });
       setContactForm({ nombre: '', email: '', asunto: '', mensaje: '' });
     } catch (err) {
       setContactStatus({ ok: false, msg: err instanceof Error ? err.message : 'No fue posible enviar tu mensaje.' });

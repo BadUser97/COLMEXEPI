@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "description": "Plataforma Oficial COLMEXEPI A.C. — Primer Congreso Mexicano de Epidemiología (6–9 abril 2027, Utopía Mixiuhca, CDMX)",
   "scripts": {
     "dev": "concurrently -n API,WEB -c green,blue \"tsx watch server/index.ts\" \"vite\"",

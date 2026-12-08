@@ -68,11 +68,6 @@ export function LoginPage() {
     }
   };
 
-  const fillDemo = (demoEmail: string) => {
-    setEmail(demoEmail);
-    setPassword('Colmexepi2027!');
-  };
-
   return (
     <SplitAuthShell
       title="Acceso a Mi Congreso"
@@ -134,27 +129,6 @@ export function LoginPage() {
             {submitting ? 'Verificando...' : 'Entrar al portal'}
           </button>
         </form>
-
-        {/* Accesos rápidos de demostración para comité y administración */}
-        <div style={{ marginBlockStart: '1.5rem', paddingTop: '1rem', borderTop: '1px solid var(--border)' }}>
-          <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--navy)', marginBlockEnd: '0.5rem' }}>
-            Cuentas de demostración Backoffice (contraseña: Colmexepi2027!):
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-            <button type="button" className="btn btn-outline btn-sm" onClick={() => fillDemo('evaluador@colmexepi.org.mx')}>
-              Evaluador (Doble Ciego)
-            </button>
-            <button type="button" className="btn btn-outline btn-sm" onClick={() => fillDemo('tesoreria@colmexepi.org.mx')}>
-              Tesorería / Admisión
-            </button>
-            <button type="button" className="btn btn-outline btn-sm" onClick={() => fillDemo('admin@colmexepi.org.mx')}>
-              Super Admin
-            </button>
-          </div>
-          <p style={{ margin: '0.6rem 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-            Para ingresar como congresista, <Link to="/registro">crea una cuenta nueva aquí</Link>.
-          </p>
-        </div>
       </div>
     </SplitAuthShell>
   );

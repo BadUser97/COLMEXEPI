@@ -7,7 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
-  Download,
   FileText,
   MapPin,
   Microscope,
@@ -20,18 +19,6 @@ import {
 } from 'lucide-react';
 import { PublicNavbar } from '../components/PublicNavbar.tsx';
 import { apiFetch } from '../utils/api.ts';
-
-interface ProgramSession {
-  id: number;
-  dia: 'precongreso' | 'dia_1' | 'dia_2' | 'dia_3';
-  fecha: string;
-  hora_inicio: string;
-  hora_fin: string;
-  tipo: string;
-  titulo: string;
-  ponentes: string;
-  sala: string;
-}
 
 type GalleryCategory = 'todos' | 'historia' | 'territorio' | 'clinica';
 
@@ -133,8 +120,6 @@ export function LandingPage() {
   const [galleryFilter, setGalleryFilter] = useState<GalleryCategory>('todos');
   const [activeSlide, setActiveSlide] = useState(0);
   const [statusMessage, setStatusMessage] = useState('');
-  const [activeDay, setActiveDay] = useState<'precongreso' | 'dia_1' | 'dia_2' | 'dia_3'>('precongreso');
-  const [sessions, setSessions] = useState<ProgramSession[]>([]);
   const [contactForm, setContactForm] = useState({ nombre: '', email: '', asunto: '', mensaje: '' });
   const [contactStatus, setContactStatus] = useState<{ ok?: boolean; msg: string } | null>(null);
   const [submittingContact, setSubmittingContact] = useState(false);
@@ -142,12 +127,6 @@ export function LandingPage() {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const pendingIdxRef = useRef<number | null>(null);
   const settledSlideRef = useRef(0);
-
-  useEffect(() => {
-    apiFetch<{ sessions: ProgramSession[] }>('/api/public/program')
-      .then((d) => setSessions(d.sessions))
-      .catch(() => setSessions([]));
-  }, []);
 
   const visibleSlides = useMemo(
     () =>
@@ -258,15 +237,6 @@ export function LandingPage() {
       }
     };
   }, [computeNearestSlide, visibleSlides]);
-
-  const dayTabs: Array<{ id: 'precongreso' | 'dia_1' | 'dia_2' | 'dia_3'; label: string }> = [
-    { id: 'precongreso', label: 'Pre-congreso (6 abr)' },
-    { id: 'dia_1', label: 'Día 1 (7 abr)' },
-    { id: 'dia_2', label: 'Día 2 (8 abr)' },
-    { id: 'dia_3', label: 'Día 3 (9 abr)' }
-  ];
-
-  const filteredSessions = sessions.filter((s) => s.dia === activeDay);
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -387,7 +357,7 @@ export function LandingPage() {
                     paddingBlock: '0.5rem'
                   }}
                 >
-                  Explorar programa <ArrowRight size={15} aria-hidden="true" />
+                  Programa (por anunciar) <ArrowRight size={15} aria-hidden="true" />
                 </a>
               </div>
 
@@ -598,73 +568,43 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 3. PROGRAMA ACADÉMICO + HOMENAJE COMPACTO */}
+        {/* 3. PROGRAMA ACADÉMICO (POR ANUNCIAR) + HOMENAJE COMPACTO */}
         <section id="programa" className="landing-section landing-section-surface">
           <div className="landing-container">
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1rem', marginBlockEnd: '1.5rem' }}>
               <div>
                 <span className="section-eyebrow">Agenda Científica • 6 al 9 de abril de 2027</span>
                 <h2 className="section-heading" style={{ marginBlockEnd: 0 }}>
-                  Programa Académico Interactivo
+                  Programa Académico
                 </h2>
               </div>
-              <a href="/api/public/program/pdf" className="btn btn-olive btn-sm" download>
-                <Download size={16} aria-hidden="true" />
-                Descargar programa PDF
-              </a>
+              <span className="badge badge-gold">Por anunciar</span>
             </div>
 
-            <div className="tablist" role="tablist" aria-label="Días del Congreso">
-              {dayTabs.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  className="tab-btn"
-                  aria-selected={activeDay === t.id}
-                  onClick={() => setActiveDay(t.id)}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-
-            <div role="tabpanel" aria-label={`Sesiones de ${dayTabs.find((d) => d.id === activeDay)?.label}`}>
-              {filteredSessions.length === 0 ? (
-                <p style={{ color: 'var(--text-muted)' }}>Cargando sesiones del programa...</p>
-              ) : (
-                <div className="program-timeline">
-                  {filteredSessions.map((s) => (
-                    <article key={s.id} className="program-row">
-                      <div>
-                        <div style={{ fontWeight: 800, color: '#14213D', fontSize: '0.96rem' }}>
-                          {s.hora_inicio} – {s.hora_fin}
-                        </div>
-                        <span
-                          className={`badge ${
-                            s.tipo === 'Magistral'
-                              ? 'badge-navy'
-                              : s.tipo === 'Taller'
-                                ? 'badge-gold'
-                                : s.tipo === 'Cultural'
-                                  ? 'badge-rejected'
-                                  : 'badge-approved'
-                          }`}
-                          style={{ marginBlockStart: '0.25rem' }}
-                        >
-                          {s.tipo}
-                        </span>
-                      </div>
-                      <div>
-                        <h3 style={{ marginBlockEnd: '0.2rem', fontSize: '1.04rem' }}>{s.titulo}</h3>
-                        <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-                          {s.ponentes} &nbsp;•&nbsp; <strong>{s.sala}</strong>
-                        </p>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
+            <div
+              className="card"
+              style={{
+                borderInlineStart: '5px solid #B89D67',
+                background: 'var(--canvas)',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '1.25rem'
+              }}
+            >
+              <div style={{ maxInlineSize: '64ch' }}>
+                <h3 style={{ marginBlockEnd: '0.45rem', fontSize: '1.2rem' }}>
+                  Programa científico y talleres pre-congreso por anunciar
+                </h3>
+                <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.95rem' }}>
+                  El Comité Científico de COLMEXEPI A.C. publicará próximamente los horarios de conferencias magistrales, simposios, talleres pre-congreso y mesas de trabajos libres. Ya puedes enviar tu propuesta científica desde Mi Congreso.
+                </p>
+              </div>
+              <Link to="/mi-congreso" className="btn btn-primary btn-sm">
+                <FileText size={16} aria-hidden="true" />
+                Enviar propuesta
+              </Link>
             </div>
 
             {/* Homenaje editorial compacto con disclosure */}

@@ -6,7 +6,9 @@ import {
   Calendar,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Compass,
+  ExternalLink,
   FileText,
   MapPin,
   Microscope,
@@ -15,7 +17,8 @@ import {
   ShieldCheck,
   Train,
   UserPlus,
-  Users
+  Users,
+  Video
 } from 'lucide-react';
 import { PublicNavbar } from '../components/PublicNavbar.tsx';
 import { apiFetch } from '../utils/api.ts';
@@ -568,6 +571,98 @@ export function LandingPage() {
           </div>
         </section>
 
+        {/* NOTICIA ACADÉMICA DESTACADA (DEBAJO DE ESENCIA) */}
+        <section id="noticias" className="landing-section" aria-labelledby="noticia-webinar-heading">
+          <div className="landing-container">
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '0.75rem', marginBlockEnd: '1.25rem' }}>
+              <div>
+                <span className="section-eyebrow">Noticias y Eventos Invitados</span>
+                <h2 id="noticia-webinar-heading" className="section-heading" style={{ marginBlockEnd: 0 }}>
+                  Webinar: Eliminación del sarampión en Colombia y Latinoamérica
+                </h2>
+              </div>
+              <span className="badge badge-navy">Modalidad Virtual</span>
+            </div>
+
+            <article
+              className="card"
+              style={{
+                padding: 0,
+                overflow: 'hidden',
+                borderInlineStart: '5px solid #6B1D14',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+                alignItems: 'stretch'
+              }}
+            >
+              <div style={{ background: '#14213D', display: 'flex', alignItems: 'center', justifyContent: 'center', minInlineSize: 0 }}>
+                <img
+                  src="/images/maestria.jpeg"
+                  alt="Invitación al webinar Eliminación del sarampión en Colombia y Latinoamérica — Maestría en Epidemiología de la Fundación Universitaria Juan N. Corpas"
+                  loading="lazy"
+                  style={{ width: '100%', height: '100%', maxBlockSize: '460px', objectFit: 'cover' }}
+                />
+              </div>
+
+              <div style={{ padding: '1.65rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1rem', minInlineSize: 0 }}>
+                <div>
+                  <span className="badge badge-gold" style={{ marginBlockEnd: '0.75rem' }}>
+                    Fundación Universitaria Juan N. Corpas
+                  </span>
+                  <p style={{ marginBlock: '0 0.85rem', fontWeight: 600, color: 'var(--navy)', fontSize: '1.02rem' }}>
+                    La Maestría en Epidemiología de la Fundación Universitaria Juan N. Corpas los invita al webinar «Eliminación del sarampión en Colombia y Latinoamérica».
+                  </p>
+                  <p style={{ marginBlock: '0 1.1rem', color: 'var(--text-muted)', fontSize: '0.94rem', lineHeight: 1.6 }}>
+                    Este encuentro académico abre una serie de debates sobre temas prioritarios y contará con la participación de expertos nacionales e internacionales. Abordaremos la situación epidemiológica del sarampión, los retos de la vigilancia en salud pública, las coberturas de vacunación y las estrategias de prevención para mantener su eliminación.
+                  </p>
+
+                  <div
+                    style={{
+                      display: 'grid',
+                      gap: '0.5rem',
+                      padding: '0.95rem 1rem',
+                      borderRadius: '8px',
+                      background: 'var(--canvas)',
+                      border: '1px solid var(--border)',
+                      fontSize: '0.92rem'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <Calendar size={16} color="#6B1D14" aria-hidden="true" />
+                      <span><strong>Fecha:</strong> sábado 12 de diciembre de 2026.</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <Clock size={16} color="#1F3322" aria-hidden="true" />
+                      <span><strong>Hora:</strong> 5:00 p. m. (hora Colombia).</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <Video size={16} color="#14213D" aria-hidden="true" />
+                      <span><strong>Modalidad:</strong> virtual.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', paddingTop: '0.25rem' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
+                    <a
+                      href="https://meet.google.com/wko-exax-wmf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                    >
+                      <ExternalLink size={16} aria-hidden="true" />
+                      Enlace de acceso: meet.google.com/wko-exax-wmf
+                    </a>
+                  </div>
+                  <p style={{ margin: 0, fontWeight: 600, color: '#1F3322', fontSize: '0.92rem' }}>
+                    ¡Contamos con su participación y compromiso con la epidemiología y la salud pública! 💙
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
         {/* 3. PROGRAMA ACADÉMICO (POR ANUNCIAR) + HOMENAJE COMPACTO */}
         <section id="programa" className="landing-section landing-section-surface">
           <div className="landing-container">
@@ -820,7 +915,7 @@ export function LandingPage() {
         </section>
 
         {/* 6. ALIADOS, CONVOCATORIAS Y CONTACTO */}
-        <section id="contacto" className="landing-section">
+        <section id="aliados" className="landing-section">
           <div className="landing-container">
             {/* Tira limpia de aliados */}
             <div style={{ marginBlockEnd: '3rem' }}>
@@ -903,7 +998,13 @@ export function LandingPage() {
               </div>
 
               {/* Formulario de Contacto limpio */}
-              <form className="card" onSubmit={handleContactSubmit} aria-labelledby="contacto-heading" style={{ padding: 0, overflow: 'hidden' }}>
+              <form
+                id="contacto"
+                className="card"
+                onSubmit={handleContactSubmit}
+                aria-labelledby="contacto-heading"
+                style={{ padding: 0, overflow: 'hidden', scrollMarginTop: '5.5rem' }}
+              >
                 <img
                   src="/images/contacto.jpg"
                   alt="Epidemióloga de COLMEXEPI realizando encuesta comunitaria casa por casa"
